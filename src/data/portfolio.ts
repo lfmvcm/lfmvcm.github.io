@@ -21,12 +21,12 @@ export interface ProjectItem {
   focuses: FocusId[];
   repoUrl?: string;
   ciBadgeUrl?: string;
-  blueprintId?: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl";
+  blueprintId?: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot";
   metrics?: { label: string; value: string }[];
 }
 
 export interface BlueprintItem {
-  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl";
+  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot";
   title: string;
   badge: string;
   context: string;
@@ -269,26 +269,35 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "sii-mcp-copilot",
-    title: "SII-MCP Copilot",
-    subtitle: "Servidor MCP + API FastAPI para análisis normativo SII con IA",
-    status: "roadmap",
-    statusLabel: "En Desarrollo · Próximo Release",
+    title: "SII-MCP Copilot — Servidor MCP v2 + FastAPI",
+    subtitle: "Extensión agéntica sobre RevResol con FTS5, validador DTE XML y análisis IA",
+    status: "open-source",
+    statusLabel: "Open Source · MIT · MCP v2 + Docker",
     summary:
-      "Extensión de arquitectura agéntica sobre los datos públicos indexados por RevResol: expone herramientas MCP y endpoints FastAPI para que agentes de IA consulten resoluciones del SII, resuman impactos para equipos ERP y verifiquen empresas LCE con salidas estructuradas.",
+      "Servidor oficial Model Context Protocol (MCP SDK v2) y API REST en FastAPI que indexa resoluciones del SII en SQLite FTS5 (BM25), valida XML DTE chilenos (RUT módulo 11, IVA 19%, cuadratura y TED), consulta nómina LCE y genera análisis estructurados de impacto ERP (Gemini / OpenAI / modo heurístico offline).",
     highlights: [
-      "Servidor Model Context Protocol (MCP) conectable a entornos agénticos modernos.",
-      "API REST documentada en OpenAPI/Swagger con Pydantic y ejecución en Docker Compose.",
-      "Respuestas verificables basadas en resoluciones oficiales del SII con cita a PDF original.",
+      "5 herramientas MCP listas para Antigravity, Claude Desktop u OpenCode + 7 endpoints REST con OpenAPI/Swagger.",
+      "Validador fiscal DTE XML con detección de errores reales (TipoDTE, folios, IVA, exentos, detalles y nodo TED).",
+      "Importador directo compatible con el formato JSON de RevResol + Docker multi-stage con uv.",
+      "15 tests pytest (84% cobertura), 0 errores en ruff y 0 errores en mypy.",
     ],
     stack: [
-      "Python (FastAPI)",
-      "MCP",
-      "TypeScript",
-      "LLM APIs",
-      "Structured Outputs",
+      "Python 3.11+",
+      "FastAPI",
+      "MCP SDK v2",
+      "Pydantic v2",
+      "SQLite FTS5",
       "Docker",
+      "pytest / ruff / mypy",
     ],
-    focuses: ["all", "ia", "backend"],
+    focuses: ["all", "ia", "backend", "datos"],
+    repoUrl: "https://github.com/lfmvcm/sii-mcp-copilot",
+    blueprintId: "sii-mcp-copilot",
+    metrics: [
+      { label: "Calidad", value: "15 tests · 84% cov" },
+      { label: "Interfaces", value: "5 MCP + 7 REST" },
+      { label: "Despliegue", value: "Docker + uv" },
+    ],
   },
   {
     id: "fin-reconciler-sql",
@@ -316,6 +325,23 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const BLUEPRINTS: BlueprintItem[] = [
+  {
+    id: "sii-mcp-copilot",
+    title: "Servidor MCP v2 + API FastAPI (SII-MCP Copilot)",
+    badge: "Open Source / IA Agéntica + Backend",
+    context:
+      "Equipos de soporte ERP e ingeniería necesitan consultar rápidamente impactos normativos del SII y validar XML DTE tanto desde APIs como desde agentes de IA.",
+    challenge:
+      "Conectar datos normativos locales (RevResol) a agentes autónomos de forma segura, auditable, tipada y capaz de operar incluso sin dependencias de nube obligatorias.",
+    solution:
+      "Motor compartido en Python con índice SQLite FTS5 (BM25) y validador tributario DTE/RUT expuesto simultáneamente como servidor MCP v2 (stdio) y API FastAPI + Docker.",
+    decisions: [
+      "Mismo núcleo de dominio y contratos Pydantic v2 compartidos entre FastAPI y las 5 herramientas MCP para evitar divergencia lógica.",
+      "Modo dual de IA: soporte estructurado para Gemini/OpenAI vía .env con fallback heurístico determinístico para demos y pruebas 100% offline.",
+      "Validación estricta verificada con 15 tests pytest (84% cobertura), ruff y mypy + empaquetado Docker multi-stage con uv.",
+    ],
+    focuses: ["all", "ia", "backend", "datos"],
+  },
   {
     id: "multi-erp-sii",
     title: "Integración Multi-ERP ↔ Middleware ↔ SII",

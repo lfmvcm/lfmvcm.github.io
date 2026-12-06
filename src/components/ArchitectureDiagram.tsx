@@ -3,10 +3,112 @@
 import React from "react";
 
 interface Props {
-  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl";
+  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot";
 }
 
 export function ArchitectureDiagram({ id }: Props) {
+  if (id === "sii-mcp-copilot") {
+    return (
+      <svg
+        viewBox="0 0 880 285"
+        className="w-full h-auto"
+        role="img"
+        aria-label="Diagrama de arquitectura de SII-MCP Copilot (MCP v2 y FastAPI)"
+      >
+        <defs>
+          <marker
+            id="arrow-mcp"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+          </marker>
+          <marker
+            id="arrow-mcp-sky"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+          </marker>
+        </defs>
+
+        {/* Source */}
+        <rect x="16" y="42" width="174" height="200" rx="14" fill="#0c1424" stroke="#334155" strokeWidth="1.5" />
+        <text x="32" y="68" fill="#94a3b8" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          INGESTA &amp; DATOS
+        </text>
+        <rect x="30" y="84" width="146" height="58" rx="9" fill="#131f35" stroke="#334155" />
+        <text x="42" y="108" fill="#f8fafc" fontSize="12" fontWeight="700">RevResol JSON</text>
+        <text x="42" y="126" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">index_AAAA + LCE</text>
+
+        <rect x="30" y="156" width="146" height="68" rx="9" fill="#131f35" stroke="#14b8a6" strokeOpacity="0.45" />
+        <text x="42" y="180" fill="#2dd4bf" fontSize="12" fontWeight="700">SQLite FTS5</text>
+        <text x="42" y="198" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">Ranking BM25</text>
+        <text x="42" y="213" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">Triggers sync</text>
+
+        <path d="M 190 142 L 236 142" stroke="#2dd4bf" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-mcp)" />
+
+        {/* Domain Core */}
+        <rect x="244" y="26" width="268" height="232" rx="14" fill="#0d1d2e" stroke="#14b8a6" strokeOpacity="0.6" strokeWidth="1.6" />
+        <text x="262" y="52" fill="#2dd4bf" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          DOMINIO &amp; IA (PYDANTIC V2)
+        </text>
+
+        <rect x="260" y="68" width="236" height="48" rx="8" fill="#0b1525" stroke="#1e3a52" />
+        <text x="272" y="88" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Buscador FTS5 + Nómina LCE</text>
+        <text x="272" y="104" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">Snippets · RUT Normalizado</text>
+
+        <rect x="260" y="126" width="236" height="48" rx="8" fill="#0b1525" stroke="#1e3a52" />
+        <text x="272" y="146" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Validador Fiscal DTE XML</text>
+        <text x="272" y="162" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">Mód. 11 · IVA 19% · Totales · TED</text>
+
+        <rect x="260" y="184" width="236" height="58" rx="8" fill="#0b1525" stroke="#38bdf8" strokeOpacity="0.45" />
+        <text x="272" y="205" fill="#38bdf8" fontSize="11.5" fontWeight="700">Analizador de Impacto ERP</text>
+        <text x="272" y="222" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">Gemini / OpenAI / Heurístico</text>
+        <text x="272" y="235" fill="#34d399" fontSize="9.5" fontFamily="monospace">Structured Outputs + Citas</text>
+
+        <path d="M 512 96 L 564 84" stroke="#2dd4bf" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-mcp)" />
+        <path d="M 512 186 L 564 198" stroke="#38bdf8" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-mcp-sky)" />
+
+        {/* Dual Transports */}
+        <rect x="572" y="26" width="292" height="106" rx="14" fill="#0c1424" stroke="#10b981" strokeOpacity="0.55" strokeWidth="1.5" />
+        <text x="588" y="50" fill="#34d399" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          PROTOCOLO AGÉNTICO (MCP V2)
+        </text>
+        <text x="588" y="74" fill="#f8fafc" fontSize="12.5" fontWeight="700">
+          MCPServer stdio (5 Tools + Resource)
+        </text>
+        <text x="588" y="96" fill="#94a3b8" fontSize="10.5">
+          • Antigravity · Claude Desktop · OpenCode
+        </text>
+        <text x="588" y="114" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">
+          uv run sii-mcp-server
+        </text>
+
+        <rect x="572" y="152" width="292" height="106" rx="14" fill="#0c1424" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="1.5" />
+        <text x="588" y="176" fill="#38bdf8" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          API REST + DOCKER COMPOSE
+        </text>
+        <text x="588" y="200" fill="#f8fafc" fontSize="12.5" fontWeight="700">
+          FastAPI + OpenAPI / Swagger (:8000)
+        </text>
+        <text x="588" y="222" fill="#94a3b8" fontSize="10.5">
+          • 7 endpoints · 15 pytest (84% cov) · ruff/mypy
+        </text>
+        <text x="588" y="240" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">
+          docker compose up --build
+        </text>
+      </svg>
+    );
+  }
   if (id === "multi-erp-sii") {
     return (
       <svg
