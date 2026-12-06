@@ -505,29 +505,29 @@ export function ArchitectureDiagram({ id }: Props) {
       {/* MVC Box */}
       <rect x="236" y="24" width="388" height="232" rx="14" fill="#0d1d2e" stroke="#14b8a6" strokeOpacity="0.6" strokeWidth="1.6" />
       <text x="254" y="50" fill="#2dd4bf" fontSize="11" fontWeight="700" fontFamily="monospace">
-        APLICACIÓN ESCRITORIO PYTHON (PATRÓN MVC)
+        LCE ETL STUDIO (MODULAR PYTHON + CLI + FLET)
       </text>
 
       {/* Vista */}
       <rect x="254" y="66" width="168" height="76" rx="10" fill="#0b1525" stroke="#38bdf8" strokeOpacity="0.5" />
-      <text x="266" y="88" fill="#38bdf8" fontSize="10" fontWeight="700" fontFamily="monospace">VISTA (FLET GUI)</text>
-      <text x="266" y="108" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Menú &amp; Terminal Vivo</text>
-      <text x="266" y="126" fill="#94a3b8" fontSize="9.5">Mapeo cols (A, B, AA)</text>
+      <text x="266" y="88" fill="#38bdf8" fontSize="10" fontWeight="700" fontFamily="monospace">CLI + FLET GUI</text>
+      <text x="266" y="108" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Headless &amp; Desktop</text>
+      <text x="266" y="126" fill="#94a3b8" fontSize="9.5">lce-etl · Docker · Async</text>
 
       {/* Controlador */}
       <rect x="440" y="66" width="168" height="76" rx="10" fill="#0b1525" stroke="#14b8a6" strokeOpacity="0.5" />
-      <text x="452" y="88" fill="#2dd4bf" fontSize="10" fontWeight="700" fontFamily="monospace">CONTROLADOR</text>
-      <text x="452" y="108" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Hilos Asíncronos</text>
-      <text x="452" y="126" fill="#94a3b8" fontSize="9.5">UI siempre responsiva</text>
+      <text x="452" y="88" fill="#2dd4bf" fontSize="10" fontWeight="700" fontFamily="monospace">PRE-AUDITORÍA</text>
+      <text x="452" y="108" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Debe/Haber + SII</text>
+      <text x="452" y="126" fill="#94a3b8" fontSize="9.5">Cuadratura por voucher</text>
 
       {/* Modelo */}
       <rect x="254" y="158" width="354" height="82" rx="10" fill="#0b1525" stroke="#334155" />
-      <text x="266" y="180" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="monospace">MODELO (LÓGICA ETL &amp; SEGURIDAD)</text>
+      <text x="266" y="180" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="monospace">MOTOR ETL MODULAR &amp; SEGURIDAD</text>
       <text x="266" y="202" fill="#f1f5f9" fontSize="11.5" fontWeight="700">
-        Pandas + Openpyxl · Validación RUT Mód. 11 · PBKDF2-SHA256
+        Sanitizer XML · Auto-Detector A..AZ · Diccionario (;)
       </text>
       <text x="266" y="222" fill="#94a3b8" fontSize="10">
-        config.json persistente · bitácora rotativa 2 MB · exportador ancho fijo
+        RUT Mód. 11 · PBKDF2-SHA256 · .env · 13 pytest · ruff/mypy
       </text>
 
       <path d="M 624 108 L 672 90" stroke="#2dd4bf" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-lce)" />
@@ -535,16 +535,16 @@ export function ArchitectureDiagram({ id }: Props) {
 
       {/* Outputs */}
       <rect x="680" y="34" width="184" height="96" rx="12" fill="#0c1424" stroke="#10b981" strokeOpacity="0.55" strokeWidth="1.5" />
-      <text x="694" y="58" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="monospace">INTEGRACIÓN WS</text>
+      <text x="694" y="58" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="monospace">WS-REST + MOCK</text>
       <text x="694" y="80" fill="#f8fafc" fontSize="12" fontWeight="700">Envío REST Multipart</text>
-      <text x="694" y="100" fill="#94a3b8" fontSize="10">Auth Basic + Multi-Empresa</text>
-      <text x="694" y="116" fill="#94a3b8" fontSize="10">LD · LM · LBL</text>
+      <text x="694" y="100" fill="#94a3b8" fontSize="10">Basic / Bearer · Dry-Run</text>
+      <text x="694" y="116" fill="#94a3b8" fontSize="10">Mock Server local :8090</text>
 
       <rect x="680" y="148" width="184" height="96" rx="12" fill="#0c1424" stroke="#334155" strokeWidth="1.5" />
       <text x="694" y="172" fill="#38bdf8" fontSize="10" fontWeight="700" fontFamily="monospace">SALIDA &amp; DISTRO</text>
-      <text x="694" y="194" fill="#f8fafc" fontSize="12" fontWeight="700">TXT Ancho Fijo + Logs</text>
-      <text x="694" y="214" fill="#94a3b8" fontSize="10">log_procesamiento.txt</text>
-      <text x="694" y="230" fill="#94a3b8" fontSize="10">Instalador Inno Setup</text>
+      <text x="694" y="194" fill="#f8fafc" fontSize="12" fontWeight="700">TXT Ancho Fijo LCE</text>
+      <text x="694" y="214" fill="#94a3b8" fontSize="10">Diario 14| · Mayor 17| · Bal 3|</text>
+      <text x="694" y="230" fill="#94a3b8" fontSize="10">Docker + ejemplos sintéticos</text>
     </svg>
   );
 }
