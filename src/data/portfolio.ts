@@ -21,12 +21,12 @@ export interface ProjectItem {
   focuses: FocusId[];
   repoUrl?: string;
   ciBadgeUrl?: string;
-  blueprintId?: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot";
+  blueprintId?: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot" | "fin-reconciler-sql";
   metrics?: { label: string; value: string }[];
 }
 
 export interface BlueprintItem {
-  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot";
+  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot" | "fin-reconciler-sql";
   title: string;
   badge: string;
   context: string;
@@ -301,26 +301,35 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "fin-reconciler-sql",
-    title: "FinReconciler & Benchmark SQL",
-    subtitle: "Motor de conciliación financiera y tuning documentado en PostgreSQL",
-    status: "roadmap",
-    statusLabel: "En Desarrollo · Próximo Release",
+    title: "FinReconciler & Benchmark SQL — Conciliación & Tuning PostgreSQL",
+    subtitle: "Motor Fintech de conciliación bancaria, factoring y optimización SQL",
+    status: "open-source",
+    statusLabel: "Open Source · MIT · Node/TS + PG16",
     summary:
-      "Plataforma Full Stack con datos sintéticos que cruza cartolas bancarias contra facturas/operaciones de factoring, aplica reglas de tolerancia y documenta un caso real de optimización SQL (CTEs, Window Functions, índices y planes EXPLAIN ANALYZE).",
+      "Motor en Node.js + TypeScript estricto y PostgreSQL 16 para conciliación bancaria multi-etapa (exacta, tolerancia ±$5 CLP, abonos parciales y detección de duplicados), simulación de liquidación de factoring con invariante contable y benchmark reproducible EXPLAIN (ANALYZE, BUFFERS) sobre 25.000 facturas y 25.000 cartolas sintéticas.",
     highlights: [
-      "Backend en Node.js + TypeScript con transacciones ACID y pruebas de integración.",
-      "Comparativa reproducible antes/después de optimización SQL sobre decenas de miles de registros.",
-      "Dashboard en Next.js + Tailwind para auditoría de descuadres y exportación ejecutiva.",
+      "Modelo PostgreSQL con NUMERIC(14,2), función transaccional PL/pgSQL ACID (fn_run_reconciliation) e índices parciales de cobertura (INCLUDE).",
+      "Comparativa documentada Query A (naive non-SARGable) vs Query B (CTE + Window Functions + índices parciales) reproducible con npm run benchmark.",
+      "API Express + Zod, dashboard ejecutivo integrado en /, exportación CSV RFC-4180 y Docker Compose.",
+      "10/10 tests Vitest + Supertest pasando y 0 errores en TypeScript strict mode.",
     ],
     stack: [
-      "Node.js",
+      "Node.js 22",
       "TypeScript",
-      "PostgreSQL",
-      "SQL Tuning",
-      "Next.js",
+      "PostgreSQL 16",
+      "SQL Tuning / CTEs",
+      "Express + Zod",
+      "Vitest",
       "Docker Compose",
     ],
     focuses: ["all", "datos", "backend"],
+    repoUrl: "https://github.com/lfmvcm/fin-reconciler-sql",
+    blueprintId: "fin-reconciler-sql",
+    metrics: [
+      { label: "Calidad", value: "10/10 Vitest + TS" },
+      { label: "Seed SQL", value: "50k registros PG16" },
+      { label: "Dominio", value: "Conciliación + Factoring" },
+    ],
   },
 ];
 
@@ -341,6 +350,23 @@ export const BLUEPRINTS: BlueprintItem[] = [
       "Validación estricta verificada con 15 tests pytest (84% cobertura), ruff y mypy + empaquetado Docker multi-stage con uv.",
     ],
     focuses: ["all", "ia", "backend", "datos"],
+  },
+  {
+    id: "fin-reconciler-sql",
+    title: "Conciliación Financiera & SQL Tuning (FinReconciler)",
+    badge: "Open Source / Node.js TS + PostgreSQL 16",
+    context:
+      "Equipos financieros y fintech necesitan conciliar miles de transferencias bancarias contra facturas y liquidaciones de factoring con precisión exacta en CLP y sin cuellos de botella en base de datos.",
+    challenge:
+      "Las consultas legacy con subconsultas correlacionadas y funciones en WHERE (EXTRACT/LOWER) degradan el rendimiento a Sequential Scans O(N×M), mientras que diferencias de redondeo y duplicados complican la cuadratura.",
+    solution:
+      "Motor determinístico en 5 etapas en Node.js/TypeScript respaldado por PostgreSQL 16 (NUMERIC(14,2), función PL/pgSQL ACID, CTEs, Window Functions e índices parciales de cobertura INCLUDE).",
+    decisions: [
+      "Uso estricto de NUMERIC(14,2) en PostgreSQL y enteros CLP en TypeScript verificando invariante contable exacta en factoring.",
+      "Reemplazo de subconsultas correlacionadas por Window Functions SUM() OVER (PARTITION BY client_id) + índices parciales WHERE status = 'PENDING'.",
+      "Script automatizado EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) sobre 50.000 registros sintéticos + API verificada con Vitest y Supertest.",
+    ],
+    focuses: ["all", "datos", "backend"],
   },
   {
     id: "multi-erp-sii",

@@ -536,50 +536,52 @@ export function PortfolioView() {
           </div>
 
           {/* Roadmap / Next Open Source Releases */}
-          <div className="mt-8 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div className="flex items-center gap-2">
-                <Bot className="w-4 h-4 text-sky-400" />
-                <h3 className="text-sm font-bold text-white">
-                  Roadmap Open Source en Construcción
-                </h3>
-              </div>
-              <span className="text-xs font-mono text-slate-400">
-                Próximos repos públicos en github.com/lfmvcm
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {roadmapProjects.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-xl border border-slate-800/90 bg-[#060b14]/70 p-4"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className="font-bold text-sm text-white">
-                      {item.title}
-                    </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                      En desarrollo
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                    {item.summary}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {item.stack.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+          {roadmapProjects.length > 0 && (
+            <div className="mt-8 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-sky-400" />
+                  <h3 className="text-sm font-bold text-white">
+                    Roadmap Open Source en Construcción
+                  </h3>
                 </div>
-              ))}
+                <span className="text-xs font-mono text-slate-400">
+                  Próximos repos públicos en github.com/lfmvcm
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {roadmapProjects.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-xl border border-slate-800/90 bg-[#060b14]/70 p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-bold text-sm text-white">
+                        {item.title}
+                      </h4>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                        En desarrollo
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      {item.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {item.stack.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* INTERACTIVE ARCHITECTURE BLUEPRINTS */}

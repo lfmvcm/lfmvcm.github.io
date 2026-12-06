@@ -3,10 +3,111 @@
 import React from "react";
 
 interface Props {
-  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot";
+  id: "multi-erp-sii" | "revresol-pipeline" | "lce-mvc-etl" | "sii-mcp-copilot" | "fin-reconciler-sql";
 }
 
 export function ArchitectureDiagram({ id }: Props) {
+  if (id === "fin-reconciler-sql") {
+    return (
+      <svg
+        viewBox="0 0 880 285"
+        className="w-full h-auto"
+        role="img"
+        aria-label="Diagrama de arquitectura de FinReconciler y Benchmark SQL en PostgreSQL 16"
+      >
+        <defs>
+          <marker
+            id="arrow-fin"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+          </marker>
+          <marker
+            id="arrow-fin-sky"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+          </marker>
+        </defs>
+
+        {/* Inputs */}
+        <rect x="16" y="42" width="174" height="200" rx="14" fill="#0c1424" stroke="#334155" strokeWidth="1.5" />
+        <text x="32" y="68" fill="#94a3b8" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          ENTRADAS FINTECH
+        </text>
+        <rect x="30" y="84" width="146" height="58" rx="9" fill="#131f35" stroke="#334155" />
+        <text x="42" y="108" fill="#f8fafc" fontSize="12" fontWeight="700">Facturas ERP</text>
+        <text x="42" y="126" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">DTE 33 · Folios · RUT</text>
+
+        <rect x="30" y="156" width="146" height="68" rx="9" fill="#131f35" stroke="#334155" />
+        <text x="42" y="180" fill="#f8fafc" fontSize="12" fontWeight="700">Cartolas Bancos</text>
+        <text x="42" y="198" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">BCI · Santander · BCh</text>
+        <text x="42" y="213" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">Seed: 50k filas SQL</text>
+
+        <path d="M 190 142 L 236 142" stroke="#2dd4bf" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-fin)" />
+
+        {/* Node/TS Core */}
+        <rect x="244" y="26" width="276" height="232" rx="14" fill="#0d1d2e" stroke="#14b8a6" strokeOpacity="0.6" strokeWidth="1.6" />
+        <text x="262" y="52" fill="#2dd4bf" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          BACKEND NODE.JS + TYPESCRIPT
+        </text>
+
+        <rect x="260" y="68" width="244" height="52" rx="8" fill="#0b1525" stroke="#1e3a52" />
+        <text x="272" y="89" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Motor Conciliación 5 Etapas</text>
+        <text x="272" y="106" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">Exact · RUT · ±$5 CLP · Parcial · Dup</text>
+
+        <rect x="260" y="130" width="244" height="50" rx="8" fill="#0b1525" stroke="#1e3a52" />
+        <text x="272" y="150" fill="#f1f5f9" fontSize="11.5" fontWeight="700">Liquidador Factoring CLP</text>
+        <text x="272" y="166" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">Anticipo · Interés 30d · IVA · Invariante</text>
+
+        <rect x="260" y="190" width="244" height="52" rx="8" fill="#0b1525" stroke="#38bdf8" strokeOpacity="0.45" />
+        <text x="272" y="210" fill="#38bdf8" fontSize="11.5" fontWeight="700">Express + Zod + Vitest</text>
+        <text x="272" y="227" fill="#34d399" fontSize="9.5" fontFamily="monospace">Dashboard / · API REST · Export CSV</text>
+
+        <path d="M 520 96 L 568 84" stroke="#2dd4bf" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-fin)" />
+        <path d="M 520 186 L 568 198" stroke="#38bdf8" strokeWidth="1.8" className="animate-flow" markerEnd="url(#arrow-fin-sky)" />
+
+        {/* PostgreSQL + Benchmark */}
+        <rect x="576" y="26" width="288" height="106" rx="14" fill="#0c1424" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="1.5" />
+        <text x="592" y="50" fill="#38bdf8" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          POSTGRESQL 16 (ACID)
+        </text>
+        <text x="592" y="74" fill="#f8fafc" fontSize="12.5" fontWeight="700">
+          NUMERIC(14,2) + PL/pgSQL
+        </text>
+        <text x="592" y="96" fill="#94a3b8" fontSize="10.5">
+          • fn_run_reconciliation() transaccional
+        </text>
+        <text x="592" y="114" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">
+          CTEs · ROW_NUMBER() · SUM() OVER()
+        </text>
+
+        <rect x="576" y="152" width="288" height="106" rx="14" fill="#0c1424" stroke="#10b981" strokeOpacity="0.55" strokeWidth="1.5" />
+        <text x="592" y="176" fill="#34d399" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+          SQL TUNING &amp; BENCHMARK
+        </text>
+        <text x="592" y="200" fill="#f8fafc" fontSize="12.5" fontWeight="700">
+          EXPLAIN (ANALYZE, BUFFERS)
+        </text>
+        <text x="592" y="222" fill="#94a3b8" fontSize="10.5">
+          • Covering Partial Indexes (INCLUDE)
+        </text>
+        <text x="592" y="240" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">
+          docker compose up + npm run benchmark
+        </text>
+      </svg>
+    );
+  }
   if (id === "sii-mcp-copilot") {
     return (
       <svg
